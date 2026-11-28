@@ -1,328 +1,359 @@
 
-import React, { useEffect, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import React, { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
 import {
-  ArrowUpRight, ArrowRight, Send, Mail, Menu,
-  Users, MessageCircle, TrendingUp, ShieldCheck,
-  Globe, X
-} from 'lucide-react';
-import './styles.css';
+  ArrowUpRight,
+  Twitter,
+  Send,
+  Mail,
+  Menu,
+  X,
+  Sparkles,
+} from "lucide-react";
+import "./styles.css";
 
+// YOUR PROFILE IMAGE
+const PROFILE_IMAGE_URL =
+  "https://pbs.twimg.com/profile_images/2102219100173070336/C3XO6nY2_400x400.jpg";
+
+// PROJECTS
 const projects = [
   {
-    name: 'Kikabet',
-    category: 'Casino',
-    description: 'Community management and engagement for a crypto casino project.',
-    details: 'Community moderation, member assistance, engagement activities and daily community operations.',
+    name: "Kikabet",
+    category: "Casino",
+    role: "Community Management",
+    description:
+      "Community management and engagement for a crypto gaming ecosystem. Focused on community growth, user interaction, and creating an active environment.",
+    image:
+      "https://pbs.twimg.com/profile_images/2034390856224968704/itAp5rhv_400x400.jpg",
+    x: "https://x.com/Kikabetcom",
   },
   {
-    name: 'Rakebit',
-    category: 'Casino',
-    description: 'Helping manage and grow an active crypto casino community.',
-    details: 'Discord management, community engagement, announcements, member support and planning community activities.',
+    name: "Rakebit",
+    category: "Casino",
+    role: "Discord Management",
+    description:
+      "Managing a crypto casino community through Discord engagement, member support, activities, and consistent communication.",
+    image:
+      "https://pbs.twimg.com/profile_images/2122835324019580928/hSNOZS9C_400x400.jpg",
+    x: "https://x.com/rakebitcom",
   },
   {
-    name: 'WNWR',
-    category: 'Web3',
-    description: 'Community management and support for a Web3 project.',
-    details: 'Community moderation, onboarding, communication and maintaining a healthy community environment.',
+    name: "WNWR",
+    category: "Web3",
+    role: "Community Growth",
+    description:
+      "Community engagement and ecosystem support, helping members stay informed and connected through consistent communication and interaction.",
+    image:
+      "https://pbs.twimg.com/profile_images/2026962021304918017/f8AZbJRU_400x400.jpg",
+    x: "https://x.com/wnnr_com",
   },
   {
-    name: 'Paperclip',
-    category: 'Web3',
-    description: 'Supporting project communication and community engagement.',
-    details: 'Member support, community communication and engagement initiatives.',
+    name: "Paperclip",
+    category: "Web3",
+    role: "Community Engagement",
+    description:
+      "Supporting a Web3 project through community interaction, onboarding, communication, and engagement activities.",
+    image:
+      "https://pbs.twimg.com/profile_images/2018122932783136768/7cG_9uKS_400x400.png",
+    x: "https://x.com/PlayPaperclip",
   },
 ];
 
 const skills = [
-  {
-    icon: Users,
-    title: 'Community Management',
-    description: 'Building and maintaining active, healthy and engaging communities.',
-  },
-  {
-    icon: MessageCircle,
-    title: 'Discord & Telegram',
-    description: 'Server management, moderation, onboarding and member support.',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Engagement & Growth',
-    description: 'Community activities, campaigns and strategies to increase participation.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Moderation & Security',
-    description: 'Managing spam, handling conflicts and maintaining safe communities.',
-  },
-  {
-    icon: Globe,
-    title: 'Web3 Ecosystems',
-    description: 'Understanding crypto communities, blockchain projects and Web3 culture.',
-  },
-  {
-    icon: Send,
-    title: 'Communication',
-    description: 'Announcements, updates, community coordination and user assistance.',
-  },
-];
-
-const tickerItems = [
-  'KIKABET', 'RAKEBIT', 'WNWR', 'PAPERCLIP',
-  'COMMUNITY MANAGEMENT', 'WEB3', 'BLOCKCHAIN'
+  "Discord Management",
+  "Community Growth",
+  "Community Moderation",
+  "X Engagement",
+  "Web3 Onboarding",
+  "Event Management",
+  "Community Strategy",
+  "Project Communication",
 ];
 
 function App() {
-  const [activeFilter, setActiveFilter] = useState('All');
+  const [activeFilter, setActiveFilter] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
+
   const [form, setForm] = useState({
-    name: '',
-    email: '',
-    project: '',
-    budget: '',
-    details: '',
+    email: "",
+    project: "",
+    details: "",
   });
 
+  const filteredProjects =
+    activeFilter === "All"
+      ? projects
+      : projects.filter(
+          (project) => project.category === activeFilter
+        );
+
+  // Scroll reveal animation
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal');
+    const elements = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) =>
+        element.classList.add("visible")
+      );
+      return;
+    }
 
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            entry.target.classList.add("visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
 
-    elements.forEach(el => observer.observe(el));
+    elements.forEach((element) => observer.observe(element));
 
     return () => observer.disconnect();
-  }, []);
+  }, [activeFilter]);
 
-  const filteredProjects = activeFilter === 'All'
-    ? projects
-    : projects.filter(p => p.category === activeFilter);
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const recipient = "hacker9w@gmail.com";
 
     const subject = encodeURIComponent(
-      `New project inquiry from ${form.name}`
+      `New project inquiry: ${form.project}`
     );
 
     const body = encodeURIComponent(
-      `Name: ${form.name}\n` +
-      `Email: ${form.email}\n` +
-      `Project: ${form.project}\n` +
-      `Budget: ${form.budget}\n\n` +
-      `Project details:\n${form.details}`
+      `Email: ${form.email}
+
+Project: ${form.project}
+
+Project details:
+${form.details}`
     );
 
-    // Replace with your receiving email address.
     window.location.href =
-      `mailto:YOUR_EMAIL@gmail.com?subject=${subject}&body=${body}`;
+      `mailto:${recipient}?subject=${subject}&body=${body}`;
   };
 
-  return (
-    <div className="website" id="home">
+  const closeMenu = () => setMenuOpen(false);
 
+  return (
+    <>
       {/* NAVIGATION */}
       <header className="navbar">
-        <a href="#home" className="logo">
-          white<span>x</span>shadow
-          <i>.</i>
+        <a href="#home" className="logo" onClick={closeMenu}>
+          <img
+              src={"https://pbs.twimg.com/profile_images/2102219100173070336/C3XO6nY2_400x400.jpg"}
+              alt="whitexshadow"
+              className="logo-mark logo-profile"
+          />
+          <span>whitexshadow</span>
         </a>
 
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
         >
-          {menuOpen ? <X /> : <Menu />}
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-          {['About', 'Projects', 'Skills', 'Contact'].map(item => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item}
-            </a>
-          ))}
+        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#skills" onClick={closeMenu}>Expertise</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
 
           <a
             href="#contact"
-            className="nav-hire"
-            onClick={() => setMenuOpen(false)}
+            className="nav-cta"
+            onClick={closeMenu}
           >
-            Hire Me <ArrowUpRight size={15} />
+            Let's Talk <ArrowUpRight size={16} />
           </a>
         </nav>
       </header>
 
       <main>
-
         {/* HERO */}
-        <section className="hero">
-
-          <div className="hero-glow glow-one" />
-          <div className="hero-glow glow-two" />
-
+        <section className="hero section-container" id="home">
           <div className="hero-content">
-
-            <div className="availability reveal">
-              <span className="status-dot" />
+            <div className="availability">
+              <span className="status-dot"></span>
               Available for new opportunities
             </div>
 
-            <p className="hero-overline reveal">
-              WEB3 COMMUNITY MANAGER
-            </p>
+            <p className="eyebrow">WEB3 COMMUNITY MANAGER</p>
 
-            <h1 className="hero-title reveal">
-              Building.
+            <h1>
+              Building
               <br />
-              Managing.
+              <span className="gradient-text">communities.</span>
               <br />
-              <span>Growing Communities.</span>
+              Growing
+              <br />
+              <span className="gradient-text">ecosystems.</span>
             </h1>
 
-            <p className="hero-description reveal">
-              I'm <strong>whitexshadow</strong>, a Web3 Community
-              Manager focused on building active communities,
-              creating meaningful engagement and helping
-              blockchain projects grow.
+            <p className="hero-description">
+              I help Web3 and crypto projects build active communities,
+              strengthen engagement, and create meaningful connections
+              between projects and their users.
             </p>
 
-            <div className="hero-buttons reveal">
-              <a href="#projects" className="button-primary">
-                Explore my work <ArrowRight size={17} />
+            <div className="hero-buttons">
+              <a href="#projects" className="primary-btn">
+                Explore my work <ArrowUpRight size={18} />
               </a>
 
-              <a href="#contact" className="button-secondary">
-                Let's connect <ArrowUpRight size={16} />
+              <a href="#contact" className="secondary-btn">
+                Contact me
               </a>
             </div>
 
-            <div className="hero-tags reveal">
-              <span>Discord</span>
-              <span>Telegram</span>
-              <span>Community Growth</span>
-              <span>Web3</span>
+            <div className="hero-socials">
+              <a
+                href="https://x.com/whitexshadow123"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="X profile"
+              >
+                <Twitter size={18} />
+              </a>
+
+              <a
+                href="https://t.me/Whitexshadow1"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Telegram"
+              >
+                <Send size={18} />
+              </a>
+
+              <a
+                href="mailto:hacker9w@gmail.com"
+                aria-label="Email"
+              >
+                <Mail size={18} />
+              </a>
+            </div>
+          </div>
+
+          {/* PROFILE IMAGE */}
+          <div className="hero-visual">
+            <div className="profile-glow"></div>
+            <div className="profile-orbit orbit-one"></div>
+            <div className="profile-orbit orbit-two"></div>
+
+            <div className="profile-image-wrapper">
+              <img
+                src={PROFILE_IMAGE_URL}
+                alt="Profile"
+                className="profile-image"
+              />
             </div>
 
+            <div className="profile-caption">
+              <span className="status-dot"></span>
+              <div>
+                <strong>Web3 Community Manager</strong>
+                <small>Building communities that matter</small>
+              </div>
+            </div>
           </div>
-
-          <div className="hero-bottom">
-            <span>01 — 05</span>
-            <span>SCROLL TO EXPLORE ↓</span>
-          </div>
-
         </section>
 
-        {/* MOVING TICKER */}
+        {/* TICKER */}
         <div className="ticker">
           <div className="ticker-track">
-            {[...tickerItems, ...tickerItems].map((item, i) => (
-              <span key={i}>
-                {item}
-                <b>✳</b>
-              </span>
+            {[1, 2].map((item) => (
+              <div className="ticker-content" key={item}>
+                <span>WEB3 COMMUNITIES</span>
+                <i>✳</i>
+                <span>COMMUNITY GROWTH</span>
+                <i>✳</i>
+                <span>DISCORD MANAGEMENT</span>
+                <i>✳</i>
+                <span>CRYPTO ECOSYSTEMS</span>
+                <i>✳</i>
+                <span>COMMUNITY ENGAGEMENT</span>
+                <i>✳</i>
+              </div>
             ))}
           </div>
         </div>
 
         {/* ABOUT */}
-        <section className="section about" id="about">
-
+        <section className="section-container about-section" id="about">
           <div className="section-heading reveal">
-            <span className="section-number">01 / ABOUT</span>
+            <p className="eyebrow">01 / ABOUT ME</p>
             <h2>
-              Community is the
+              More than just
               <br />
-              <span>foundation of Web3.</span>
+              <span className="gradient-text">moderation.</span>
             </h2>
           </div>
 
           <div className="about-content reveal">
+            <p>
+              I'm a Web3 community manager focused on helping crypto
+              projects build communities that are active, informed,
+              and connected.
+            </p>
 
-            <div className="about-intro">
-              <p className="large-text">
-                A successful project needs more than a good product.
-                It needs people who believe in it, participate in it
-                and grow alongside it.
-              </p>
-            </div>
+            <p>
+              From Discord moderation and member onboarding to X
+              engagement and community activities, I work on the
+              human side of Web3 — helping projects create a better
+              experience for their users.
+            </p>
 
-            <div className="about-details">
-              <p>
-                I'm whitexshadow. I work with Web3 and crypto
-                communities, helping projects maintain a strong
-                community presence through moderation, communication,
-                engagement and member support.
-              </p>
-
-              <p>
-                From managing Discord and Telegram communities
-                to coordinating activities and assisting users,
-                my focus is creating an organized and welcoming
-                environment where communities can grow.
-              </p>
-
-              <a href="#contact" className="underlined-link">
-                Work with me <ArrowUpRight size={15} />
-              </a>
-            </div>
-
+            <p>
+              My approach is simple: consistent communication,
+              meaningful engagement, and a community that feels
+              involved rather than just present.
+            </p>
           </div>
-
-          <div className="about-features reveal">
-            <div>
-              <span>01</span>
-              <h3>Community first</h3>
-              <p>Building relationships and creating a positive member experience.</p>
-            </div>
-
-            <div>
-              <span>02</span>
-              <h3>Active engagement</h3>
-              <p>Keeping conversations meaningful and communities involved.</p>
-            </div>
-
-            <div>
-              <span>03</span>
-              <h3>Reliable support</h3>
-              <p>Helping members and maintaining clear communication.</p>
-            </div>
-          </div>
-
         </section>
 
         {/* PROJECTS */}
-        <section className="section projects" id="projects">
-
+        <section
+          className="section-container projects-section"
+          id="projects"
+        >
           <div className="section-heading reveal">
-            <span className="section-number">02 / EXPERIENCE</span>
+            <p className="eyebrow">02 / SELECTED WORK</p>
             <h2>
-              Selected <span>projects.</span>
+              Projects I've
+              <br />
+              <span className="gradient-text">worked with.</span>
             </h2>
-            <p>
-              A look at some of the communities I've been involved with.
+            <p className="section-description">
+              A look at some of the communities and ecosystems I've
+              contributed to.
             </p>
           </div>
 
-          <div className="filters reveal">
-            {['All', 'Casino', 'Web3'].map(filter => (
+          <div className="project-filters reveal">
+            {["All", "Casino", "Web3"].map((filter) => (
               <button
                 key={filter}
-                className={activeFilter === filter ? 'filter active' : 'filter'}
+                className={
+                  activeFilter === filter ? "filter active" : "filter"
+                }
                 onClick={() => setActiveFilter(filter)}
               >
                 {filter}
@@ -330,243 +361,255 @@ function App() {
             ))}
           </div>
 
-          <div className="project-grid">
+          <div className="projects-grid">
             {filteredProjects.map((project, index) => (
-              <article className="project-card reveal" key={project.name}>
+              <article
+                className="project-card reveal"
+                key={project.name}
+              >
+                <a
+                  href={project.x}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-image"
+                  aria-label={`Visit ${project.name} on X`}
+                >
+                  <div className="project-image-bg"></div>
 
-                <div className="project-top">
-                  <span>0{index + 1}</span>
-                  <span className="project-category">
-                    {project.category}
+                  <img
+                    src={project.image}
+                    alt={`${project.name} logo`}
+                    loading="lazy"
+                  />
+
+                  <span className="project-number">
+                    0{index + 1}
                   </span>
-                </div>
 
-                <h3>{project.name}</h3>
-
-                <p className="project-description">
-                  {project.description}
-                </p>
-
-                <div className="project-divider" />
-
-                <p className="impact-label">MY CONTRIBUTION</p>
-
-                <p className="project-details">
-                  {project.details}
-                </p>
-
-                <a href="#contact" className="project-link">
-                  Discuss a project <ArrowUpRight size={15} />
+                  <span className="image-open">
+                    <ArrowUpRight size={20} />
+                  </span>
                 </a>
 
+                <div className="project-info">
+                  <div className="project-meta">
+                    <span>{project.category}</span>
+                    <span>{project.role}</span>
+                  </div>
+
+                  <h3>{project.name}</h3>
+
+                  <p>{project.description}</p>
+
+                  <a
+                    href={project.x}
+                    className="project-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View project on X
+                    <ArrowUpRight size={17} />
+                  </a>
+                </div>
               </article>
             ))}
           </div>
 
-          <p className="more-projects reveal">
-            And many more communities and projects.
-          </p>
+          {/* AND MANY MORE */}
+          <div className="more-projects reveal">
+            <div className="more-icon">
+              <Sparkles size={25} />
+            </div>
 
+            <div className="more-content">
+              <span className="eyebrow">AND THE WORK CONTINUES</span>
+              <h3>
+                And many <span className="gradient-text">more.</span>
+              </h3>
+              <p>
+                These are just some of the projects I've contributed
+                to. There is more community work, collaboration,
+                and experience beyond what's showcased here.
+              </p>
+            </div>
+
+            <a href="#contact" className="more-link">
+              Let's work together
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
         </section>
 
-        {/* SKILLS */}
-        <section className="section skills" id="skills">
-
+        {/* EXPERTISE */}
+        <section
+          className="section-container skills-section"
+          id="skills"
+        >
           <div className="section-heading reveal">
-            <span className="section-number">03 / EXPERTISE</span>
+            <p className="eyebrow">03 / WHAT I DO</p>
             <h2>
-              What I <span>bring to the table.</span>
+              Core <span className="gradient-text">expertise.</span>
             </h2>
-            <p>
-              The skills and experience I bring to every community.
+            <p className="section-description">
+              The skills I bring to a Web3 team.
             </p>
           </div>
 
-          <div className="skills-grid">
-            {skills.map((skill, index) => {
-              const Icon = skill.icon;
-
-              return (
-                <div className="skill-card reveal" key={skill.title}>
-                  <div className="skill-top">
-                    <Icon size={22} />
-                    <span>0{index + 1}</span>
-                  </div>
-
-                  <h3>{skill.title}</h3>
-                  <p>{skill.description}</p>
-                </div>
-              );
-            })}
+          <div className="skills-grid reveal">
+            {skills.map((skill, index) => (
+              <div className="skill-card" key={skill}>
+                <span>0{index + 1}</span>
+                <h3>{skill}</h3>
+                <ArrowUpRight size={18} />
+              </div>
+            ))}
           </div>
-
         </section>
 
-        {/* CONTACT FORM */}
-        <section className="section contact" id="contact">
+        {/* CONTACT */}
+        <section
+          className="section-container contact-section"
+          id="contact"
+        >
+          <div className="contact-left reveal">
+            <p className="eyebrow">04 / GET IN TOUCH</p>
 
-          <div className="section-heading reveal">
-            <span className="section-number">04 / CONTACT</span>
             <h2>
               Have a project?
               <br />
-              <span>Let's talk.</span>
+              <span className="gradient-text">Let's build.</span>
             </h2>
-            <p>
-              Tell me about your project, your goals and what
-              you're looking to build.
+
+            <p className="contact-description">
+              Looking for someone to manage, grow, and strengthen
+              your Web3 community? Tell me about your project.
             </p>
+
+            <div className="contact-links">
+              <a
+                href="https://t.me/Whitexshadow1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Send size={18} />
+                Telegram
+                <ArrowUpRight size={16} />
+              </a>
+
+              <a
+                href="https://x.com/whitexshadow123"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Twitter size={18} />
+                X / Twitter
+                <ArrowUpRight size={16} />
+              </a>
+
+              <a href="mailto:hacker9w@gmail.com">
+                <Mail size={18} />
+                Email
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
 
-          <div className="contact-layout">
-
-            <div className="contact-info reveal">
-
-              <h3>Let's build something meaningful.</h3>
-
+          {/* CONTACT FORM */}
+          <form
+            className="contact-form reveal"
+            onSubmit={handleSubmit}
+          >
+            <div className="form-heading">
+              <span className="eyebrow">START A CONVERSATION</span>
+              <h3>Tell me about your project</h3>
               <p>
-                Whether you need someone to manage your Discord,
-                grow your Telegram community, handle moderation
-                or build an engagement strategy, I'd love to
-                hear about your project.
+                Share your project details and what you're looking
+                to achieve.
               </p>
-
-              <div className="contact-methods">
-
-                <a href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noreferrer">
-                  <Send size={19} />
-                  <span>
-                    <small>TELEGRAM</small>
-                    Contact on Telegram
-                  </span>
-                  <ArrowUpRight size={16} />
-                </a>
-
-                <a href="https://x.com/YOUR_X_HANDLE" target="_blank" rel="noreferrer">
-                  <span className="x-symbol">𝕏</span>
-                  <span>
-                    <small>FOLLOW / CONNECT</small>
-                    Find me on X
-                  </span>
-                  <ArrowUpRight size={16} />
-                </a>
-
-              </div>
-
             </div>
 
-            <form className="contact-form reveal" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="email">Your email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                value={form.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-              <h3>Project inquiry</h3>
-              <p>Fill in the details below and tell me what you have in mind.</p>
+            <div className="form-group">
+              <label htmlFor="project">Project name / website</label>
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Your project name or website"
+                value={form.project}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-              <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="details">
+                Tell me about your project
+              </label>
 
-                <div className="form-group">
-                  <label htmlFor="name">Your name *</label>
-                  <input
-                    id="name"
-                    type="text"
-                    placeholder="Enter your name"
-                    value={form.name}
-                    onChange={e => setForm({...form, name: e.target.value})}
-                    required
-                  />
-                </div>
+              <textarea
+                id="details"
+                name="details"
+                placeholder="What does your project do? What kind of community management or growth support are you looking for? What are your goals and expectations?"
+                rows="7"
+                value={form.details}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-                <div className="form-group">
-                  <label htmlFor="email">Email address *</label>
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={form.email}
-                    onChange={e => setForm({...form, email: e.target.value})}
-                    required
-                  />
-                </div>
+            <button type="submit" className="primary-btn submit-btn">
+              Send project inquiry
+              <ArrowUpRight size={18} />
+            </button>
 
-              </div>
-
-              <div className="form-row">
-
-                <div className="form-group">
-                  <label htmlFor="project">Project name / website *</label>
-                  <input
-                    id="project"
-                    type="text"
-                    placeholder="Your project name or URL"
-                    value={form.project}
-                    onChange={e => setForm({...form, project: e.target.value})}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="budget">Estimated budget</label>
-                  <select
-                    id="budget"
-                    value={form.budget}
-                    onChange={e => setForm({...form, budget: e.target.value})}
-                  >
-                    <option value="">Select budget</option>
-                    <option value="Under $500">Under $500</option>
-                    <option value="$500 - $1,000">$500 - $1,000</option>
-                    <option value="$1,000 - $3,000">$1,000 - $3,000</option>
-                    <option value="$3,000+">$3,000+</option>
-                    <option value="Let's discuss">Let's discuss</option>
-                  </select>
-                </div>
-
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="details">
-                  Tell me about your project *
-                </label>
-
-                <textarea
-                  id="details"
-                  rows="7"
-                  placeholder="What does your project do? What kind of community do you have? What are your current challenges? What services are you looking for? What are your goals and expectations? Share as much detail as possible..."
-                  value={form.details}
-                  onChange={e => setForm({...form, details: e.target.value})}
-                  required
-                  minLength={30}
-                />
-              </div>
-
-              <button type="submit" className="submit-button">
-                Send project inquiry <ArrowUpRight size={17} />
-              </button>
-
-              <p className="form-note">
-                Your information will only be used to respond to your inquiry.
-              </p>
-
-            </form>
-
-          </div>
-
+            <p className="form-note">
+              Your email app will open with your inquiry prepared.
+            </p>
+          </form>
         </section>
-
       </main>
 
       {/* FOOTER */}
       <footer className="footer">
         <a href="#home" className="logo">
-          whitex<span>x</span>shadow<i>.</i>
+          <img
+            src={"https://pbs.twimg.com/profile_images/2102219100173070336/C3XO6nY2_400x400.jpg"}
+            alt="whitexshadow"
+            className="logo-mark logo-profile"
+          />
+          <span>whitexshadow</span>
         </a>
 
-        <p>Web3 Community Manager</p>
+        <p>Building communities. Growing ecosystems.</p>
 
-        <a href="#home">Back to top ↑</a>
+        <a href="#home" className="back-to-top">
+          Back to top <ArrowUpRight size={16} />
+        </a>
 
-        <small>© {new Date().getFullYear()} whitexshadow</small>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} whitexshadow</span>
+          <span>Built for Web3.</span>
+        </div>
       </footer>
-
-    </div>
+    </>
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);

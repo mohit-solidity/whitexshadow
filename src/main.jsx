@@ -39,7 +39,7 @@ const projects = [
     x: "https://x.com/rakebitcom",
   },
   {
-    name: "WNWR",
+    name: "WNNR",
     category: "Web3",
     role: "Community Growth",
     description:

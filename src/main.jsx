@@ -35,7 +35,7 @@ const projects = [
     description:
       "Managing a crypto casino community through Discord engagement, member support, activities, and consistent communication.",
     image:
-      "https://pbs.twimg.com/profile_images/2122835324019580928/hSNOZS9C_400x400.jpg",
+      "https://pbs.twimg.com/profile_images/2127647153921081344/SDAkeqAS_400x400.jpg",
     x: "https://x.com/rakebitcom",
   },
   {
@@ -57,6 +57,15 @@ const projects = [
     image:
       "https://pbs.twimg.com/profile_images/2018122932783136768/7cG_9uKS_400x400.png",
     x: "https://x.com/PlayPaperclip",
+  },
+  {
+    name: "ELUX",
+    category: "Casino",
+    role: "Community Manager",
+    description:"Managing and growing the ELUX community through player engagement, community support, onboarding, promotional campaigns, and fostering an active and welcoming environment.",
+    image:
+      "https://pbs.twimg.com/profile_images/2127814976425566208/5hCFoNUo_400x400.jpg",
+    x: "https://x.com/eluxcases",
   },
 ];
 

@@ -67,6 +67,15 @@ const projects = [
       "https://pbs.twimg.com/profile_images/2127814976425566208/5hCFoNUo_400x400.jpg",
     x: "https://x.com/eluxcases",
   },
+  {
+    name: "GEMBLR",
+    category: "Casino",
+    role: "Community Manager",
+    description: "Leading community management at ELUX by driving player engagement, handling community support, welcoming new members, and coordinating promotional activities to build an active and engaged community.",
+    image:
+      "https://pbs.twimg.com/profile_images/2115177684879785984/qTRUhfNd.jpg",
+    x: "https://x.com/gemblr",
+  },
 ];
 
 const skills = [
